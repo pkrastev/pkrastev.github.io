@@ -1,0 +1,6 @@
+{{- /* Institution logo on the CV page, linked to the institution's home page when a url is given */ -}}
+{{- with .url }}
+    <a class="cv-logo" href="{{ . }}" target="_blank" rel="noopener" title="{{ $.alt }}"><img src="{{ $.src }}" alt="{{ $.alt }}" loading="lazy"></a>
+{{- else }}
+    <span class="cv-logo"><img src="{{ .src }}" alt="{{ .alt }}" loading="lazy"></span>
+{{- end }}

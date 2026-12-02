@@ -1,0 +1,1065 @@
+refereed:
+  - number: 42
+    title: "Millisecond-Scale Neural Operator Surrogates for Double-Null Free-Boundary Grad–Shafranov Equilibria"
+    authors: "<strong>P. G. Krastev</strong>"
+    journal: "Submitted to Phys. Plasmas; arXiv:2608.05555 (2026)"
+    year: 2026
+    topic: plasma
+    selected: true
+    abbr: "Preprint"
+    arxiv: "2608.05555"
+    preview: "/images/publications/pub-42-thumb.png"
+    preview_full: "/images/publications/pub-42-full.png"
+    caption: "Representative double-null free-boundary equilibrium generated with FreeGS"
+    keywords: ["neural operators", "fusion", "Grad–Shafranov", "surrogate models"]
+    abstract: |
+      The Grad-Shafranov (GS) equation governs ideal magnetohydrodynamic equilibrium in tokamak plasmas. Free-boundary GS solvers are central to diverted-equilibrium modeling, but nonlinear Picard iteration introduces computational cost and sample-dependent latency that can become prohibitive in optimization, modeling, and control-oriented loops. Here we train a geometrically conditioned Fourier Neural Operator (FNO) to learn a constrained forward map from spatial coordinates, scalar operating parameters (P<sub>axis</sub>, I<sub>p</sub>, f<sub>vac</sub>), and prescribed X-point locations to the poloidal-flux field ψ(R,Z). The model is trained on a controlled family of constrained double-null free-boundary equilibria generated with FreeGS for a single fixed machine geometry and prescribed topology. The best model achieves a mean relative L<sup>2</sup> error of 0.05%, with test error following an empirical N<sup>-0.68</sup> power law over N<sub>train</sub>∈{500,1000,2000,5000}. It recovers both X-points to within 0.2 cm and localizes the O-point to 0.03 cm. As a physics-consistency diagnostic, the predicted fields satisfy an external finite-difference GS residual evaluation at the same level as the ground-truth fields, with mean normalized residual 2.29, indistinguishable from the 2.29±0.06 FreeGS baseline using the same diagnostic. The trained FNO evaluates one equilibrium in 2.77 ms on GPU and 25.6 ms on CPU, corresponding to speedups of 640× and 69× relative to FreeGS as configured here, with near-deterministic latency (p95/median =1.01). These results show that neural-operator surrogates can provide accurate, geometrically precise, millisecond-scale equilibrium evaluations for magnetic-confinement fusion workflows within a prescribed topology and machine geometry.
+    bibtex: |
+      @article{krastev2026gsoperator,
+        author  = {Krastev, Plamen G.},
+        title   = {Millisecond-Scale Neural Operator Surrogates for Double-Null Free-Boundary Grad--Shafranov Equilibria},
+        journal = {arXiv e-prints},
+        year    = {2026},
+        eprint  = {2608.05555},
+        archivePrefix = {arXiv},
+        primaryClass  = {physics.plasm-ph},
+        note    = {Submitted to Phys. Plasmas}
+      }
+
+  - number: 41
+    title: "A Search for Binary Black Hole Mergers in LIGO O1–O3 Data with Convolutional Neural Networks"
+    authors: "E. Silver, <strong>P. G. Krastev</strong>, E. Berger"
+    journal: "Submitted to Phys. Rev. D; arXiv:2512.17204 (2025)"
+    year: 2025
+    arxiv: "2512.17204"
+    topic: gw
+    abbr: "Preprint"
+    preview: "/images/publications/pub-41-thumb.png"
+    preview_full: "/images/publications/pub-41-full.png"
+    caption: "BBH template injection in LIGO noise (left) and its time–frequency spectrogram (right)"
+    keywords: ["deep learning", "gravitational waves", "BBH mergers", "LIGO"]
+    abstract: |
+      Since the first detection of gravitational waves in 2015 by LIGO from the binary black hole merger GW150914, gravitational-wave astronomy has developed significantly, with over 200 compact binary merger events cataloged. The use of neural networks has the potential to significantly speed up the detection, classification, and especially parameter estimation for gravitational wave events, compared to current techniques, quite important for electromagnetic follow-up of events. In this work, we present a machine learning pipeline using neural networks to detect gravitational wave events. We generate training data using real LIGO data to train and refine neural networks that can detect binary black hole (BBH) mergers, and apply these models to search through LIGO's first three observing runs. We detect 57 out of the 75 total cataloged BBH events with two detectors of data in O1, O2, and O3, with 57 false positives that can mostly be ruled out with parameter inference and human inspection. Finally, we extensively test this pipeline on time-shifted data to characterize its False Alarm Rate (FAR). These results are an important step in developing machine learning-based GW searches, enabling low-latency detection and multi-messenger astronomy.
+    bibtex: |
+      @article{silver2025bbh,
+        author  = {Silver, Ethan and Krastev, Plamen G. and Berger, Edo},
+        title   = {A Search for Binary Black Hole Mergers in {LIGO} {O1}--{O3} Data with Convolutional Neural Networks},
+        journal = {Phys. Rev. D},
+        year    = {2025},
+        eprint  = {2512.17204},
+        archivePrefix = {arXiv},
+        note    = {Submitted}
+      }
+
+  - number: 40
+    title: "A Deep Learning Approach to Extracting Nuclear Matter Properties from Neutron Star Observations"
+    authors: "<strong>P. G. Krastev</strong>"
+    journal: "Symmetry 15, 1123 (2023)"
+    year: 2023
+    doi: "https://doi.org/10.3390/sym15051123"
+    topic: nuclear
+    selected: true
+    arxiv: "2303.17146"
+    abbr: "Symmetry"
+    venue: "Symmetry"
+    venue_url: "https://www.mdpi.com/journal/symmetry"
+    ref: "15, 1123"
+    preview: "/images/publications/nuclear-matter-dl-thumb.png"
+    preview_full: "/images/publications/nuclear-matter-dl-full.png"
+    caption: "Deep-learning pipeline mapping neutron-star mass-radius observations to nuclear matter properties"
+    keywords: ["deep learning", "equation of state", "neutron stars", "nuclear matter"]
+    abstract: |
+      Understanding the equation of state of dense QCD matter remains a major challenge in both nuclear physics and astrophysics. Neutron star observations from electromagnetic and gravitational wave spectra provide critical insights into the behavior of dense neutron-rich matter. The next generation of telescopes and gravitational wave observatories will offer even more detailed observations of neutron stars. Utilizing deep learning techniques to map neutron star mass and radius observations to the equation of state allows for its accurate and reliable determination. This work demonstrates the feasibility of using deep learning to extract the equation of state directly from neutron star observational data, and to also obtain related nuclear matter properties such as the slope, curvature, and skewness of the nuclear symmetry energy at saturation density. Most importantly, we show that this deep learning approach is able to reconstruct <em>realistic</em> equations of state, and deduce <em>realistic</em> nuclear matter properties. This highlights the potential of artificial neural networks in providing a reliable and efficient means to extract crucial information about the equation of state and related properties of dense neutron-rich matter in the era of multi-messenger astrophysics.
+    note: "2025 Best Paper Award"
+    bibtex: |
+      @article{krastev2023symmetry,
+        author  = {Krastev, Plamen G.},
+        title   = {A Deep Learning Approach to Extracting Nuclear Matter Properties from Neutron Star Observations},
+        journal = {Symmetry},
+        volume  = {15},
+        pages   = {1123},
+        year    = {2023},
+        doi     = {10.3390/sym15051123}
+      }
+
+  - number: 39
+    title: "Deep Learning Detection and Classification of Gravitational Waves from Neutron Star-Black Hole Mergers"
+    authors: "R. Qiu, <strong>P. G. Krastev</strong>, K. Gill, E. Berger"
+    journal: "Phys. Lett. B 840, 137850 (2023)"
+    year: 2023
+    doi: "https://doi.org/10.1016/j.physletb.2023.137850"
+    topic: gw
+    selected: true
+    arxiv: "2210.15888"
+    abbr: "PLB"
+    venue: "Physics Letters B"
+    venue_url: "https://www.sciencedirect.com/journal/physics-letters-b"
+    ref: "840, 137850"
+    preview: "/images/publications/nsbh-dl-detection-thumb.png"
+    preview_full: "/images/publications/nsbh-dl-detection-full.png"
+    caption: "Convolutional neural network architecture for gravitational-wave classification"
+    keywords: ["deep learning", "gravitational waves", "NSBH mergers", "LIGO"]
+    abstract: |
+      The Laser Interferometer Gravitational-Wave Observatory (LIGO) and Virgo Interferometer Collaborations have now detected all three classes of compact binary mergers: binary black hole (BBH), binary neutron star (BNS), and neutron star-black hole (NSBH). For coalescences involving neutron stars, the simultaneous observation of gravitational and electromagnetic radiation produced by an event, has broader potential to enhance our understanding of these events, and also to probe the equation of state (EOS) of dense matter. However, electromagnetic follow-up to gravitational wave (GW) events requires rapid real-time detection and classification of GW signals, and conventional detection approaches are computationally prohibitive for the anticipated rate of detection of next-generation GW detectors. In this work, we present the first deep learning based results of classification of GW signals from NSBH mergers in <em>real</em> LIGO data. We show for the first time that a deep neural network can successfully distinguish all three classes of compact binary mergers and separate them from detector noise. Specifically, we train a convolutional neural network (CNN) on ~500,000 data samples of real LIGO noise with injected BBH, BNS, and NSBH GW signals, and we show that our network has high sensitivity and accuracy. Most importantly, we successfully recover the two confirmed NSBH events to-date (GW200105 and GW200115) and the two confirmed BNS mergers to-date (GW170817 and GW190425), together with ≈90% of all BBH candidate events from the third Gravitational Wave Transient Catalog, GWTC-3. These results are an important step towards low-latency real-time GW detection, enabling multi-messenger astronomy.
+    bibtex: |
+      @article{qiu2023nsbh,
+        author  = {Qiu, Richard and Krastev, Plamen G. and Gill, Kiranjyot and Berger, Edo},
+        title   = {Deep Learning Detection and Classification of Gravitational Waves from Neutron Star-Black Hole Mergers},
+        journal = {Phys. Lett. B},
+        volume  = {840},
+        pages   = {137850},
+        year    = {2023},
+        doi     = {10.1016/j.physletb.2023.137850}
+      }
+
+  - number: 38
+    title: "Translating Neutron Star Observations to Nuclear Symmetry Energy via Deep Neural Networks"
+    authors: "<strong>P. G. Krastev</strong>"
+    journal: "Galaxies 10, 16 (2022)"
+    year: 2022
+    doi: "https://doi.org/10.3390/galaxies10010016"
+    topic: nuclear
+    abbr: "Galaxies"
+    arxiv: "2112.04089"
+    venue_url: "https://www.mdpi.com/journal/galaxies"
+    preview: "/images/publications/pub-38-thumb.png"
+    preview_full: "/images/publications/pub-38-full.png"
+    caption: "Range of mass–radius relations for the equations of state considered in this study"
+    keywords: ["deep learning", "symmetry energy", "neutron stars", "equation of state"]
+    abstract: |
+      One of the most significant challenges involved in efforts to understand the equation of state of dense neutron-rich matter is the uncertain density dependence of the nuclear symmetry energy. Because of its broad impact, pinning down the density dependence of the nuclear symmetry energy has been a longstanding goal of both nuclear physics and astrophysics. Recent observations of neutron stars, in both electromagnetic and gravitational-wave spectra, have already constrained significantly the nuclear symmetry energy at high densities. Training deep neural networks to learn a computationally efficient representation of the mapping between astrophysical observables of neutron stars, such as masses, radii, and tidal deformabilities, and the nuclear symmetry energy allows its density dependence to be determined reliably and accurately. In this work we use a deep learning approach to determine the nuclear symmetry energy as a function of density directly from observational neutron star data. We show for the first time that artificial neural networks can precisely reconstruct the nuclear symmetry energy from a set of available neutron star observables, such as, masses and radii as those measured by, e.g., the NICER mission, or masses and tidal deformabilities as measured by the LIGO/VIRGO/KAGRA gravitational-wave detectors. These results demonstrate the potential of artificial neural networks to reconstruct the symmetry energy, and the equation of state, directly from neutron star observational data, and emphasize the importance of the deep learning approach in the era of Multi-Messenger Astrophysics.
+    bibtex: |
+      @article{krastev2022galaxies,
+        author  = {Krastev, Plamen G.},
+        title   = {Translating Neutron Star Observations to Nuclear Symmetry Energy via Deep Neural Networks},
+        journal = {Galaxies},
+        volume  = {10},
+        pages   = {16},
+        year    = {2022},
+        doi     = {10.3390/galaxies10010016}
+      }
+
+  - number: 37
+    title: "Detection and Parameter Estimation of Gravitational Waves from Binary Neutron-Star Mergers in Real LIGO Data using Deep Learning"
+    authors: "<strong>P. G. Krastev</strong>, K. Gill, V. A. Villar, E. Berger"
+    journal: "Phys. Lett. B 815, 136161 (2021)"
+    year: 2021
+    doi: "https://doi.org/10.1016/j.physletb.2021.136161"
+    topic: gw
+    selected: true
+    arxiv: "2012.13101"
+    abbr: "PLB"
+    venue: "Physics Letters B"
+    venue_url: "https://www.sciencedirect.com/journal/physics-letters-b"
+    ref: "815, 136161"
+    preview: "/images/publications/bns-dl-detection-thumb.png"
+    preview_full: "/images/publications/bns-dl-detection-full.png"
+    caption: "Whitened LIGO strain for a simulated BNS signal in detector noise"
+    keywords: ["deep learning", "gravitational waves", "BNS mergers", "parameter estimation"]
+    abstract: |
+      One of the key challenges of real-time detection and parameter estimation of gravitational waves from compact binary mergers is the computational cost of conventional matched-filtering and Bayesian inference approaches. In particular, the application of these methods to the full signal parameter space available to the gravitational-wave detectors, and/or real-time parameter estimation is computationally prohibitive. On the other hand, rapid detection and inference are critical for prompt follow-up of the electromagnetic and astro-particle counterparts accompanying important transients, such as binary neutron-star and black-hole neutron-star mergers. Training deep neural networks to identify specific signals and learn a computationally efficient representation of the mapping between gravitational-wave signals and their parameters allows both detection and inference to be done quickly and reliably, with high sensitivity and accuracy. In this work we apply a deep-learning approach to rapidly identify and characterize transient gravitational-wave signals from binary neutron-star mergers in real LIGO data. We show for the first time that artificial neural networks can promptly detect and characterize binary neutron star gravitational-wave signals in real LIGO data, and distinguish them from noise and signals from coalescing black-hole binaries. We illustrate this key result by demonstrating that our deep-learning framework classifies correctly all gravitational-wave events from the Gravitational-Wave Transient Catalog, GWTC-1 [Phys. Rev. X 9 (2019), 031040]. These results emphasize the importance of using realistic gravitational-wave detector data in machine learning approaches, and represent a step towards achieving real-time detection and inference of gravitational waves.
+    bibtex: |
+      @article{krastev2021plb815,
+        author  = {Krastev, Plamen G. and Gill, Kiranjyot and Villar, V. Ashley and Berger, Edo},
+        title   = {Detection and Parameter Estimation of Gravitational Waves from Binary Neutron-Star Mergers in Real {LIGO} Data using Deep Learning},
+        journal = {Phys. Lett. B},
+        volume  = {815},
+        pages   = {136161},
+        year    = {2021},
+        doi     = {10.1016/j.physletb.2021.136161}
+      }
+
+  - number: 36
+    title: "Real-Time Detection of Gravitational Waves from Binary Neutron Stars using Artificial Neural Networks"
+    authors: "<strong>P. G. Krastev</strong>"
+    journal: "Phys. Lett. B 803, 135330 (2020)"
+    year: 2020
+    doi: "https://doi.org/10.1016/j.physletb.2020.135330"
+    topic: gw
+    selected: true
+    abbr: "PLB"
+    venue: "Physics Letters B"
+    ref: "803, 135330"
+    arxiv: "1908.03151"
+    venue_url: "https://www.sciencedirect.com/journal/physics-letters-b"
+    preview: "/images/publications/pub-36-thumb.png"
+    preview_full: "/images/publications/pub-36-full.png"
+    caption: "Using an artificial neural network to detect gravitational-wave signals from binary neutron-star mergers"
+    keywords: ["deep learning", "gravitational waves", "BNS mergers", "real-time detection"]
+    abstract: |
+      The groundbreaking discoveries of gravitational waves from binary black-hole mergers and, most recently, coalescing neutron stars started a new era of Multi-Messenger Astrophysics and revolutionized our understanding of the Cosmos. Machine learning techniques such as artificial neural networks are already transforming many technological fields and have also proven successful in gravitational-wave astrophysics for detection and characterization of gravitational-wave signals from binary black holes. Here we use a deep-learning approach to rapidly identify transient gravitational-wave signals from binary neutron star mergers in noisy time series representative of typical gravitational-wave detector data. Specifically, we show that a deep convolution neural network trained on 100,000 data samples can rapidly identify binary neutron star gravitational-wave signals and distinguish them from noise and signals from merging black hole binaries. These results demonstrate the potential of artificial neural networks for real-time detection of gravitational-wave signals from binary neutron star mergers, which is critical for a prompt follow-up and detailed observation of the electromagnetic and astro-particle counterparts accompanying these important transients.
+    bibtex: |
+      @article{krastev2020plb803,
+        author  = {Krastev, Plamen G.},
+        title   = {Real-Time Detection of Gravitational Waves from Binary Neutron Stars using Artificial Neural Networks},
+        journal = {Phys. Lett. B},
+        volume  = {803},
+        pages   = {135330},
+        year    = {2020},
+        doi     = {10.1016/j.physletb.2020.135330}
+      }
+
+  - number: 35
+    title: "Towards understanding astrophysical effects of nuclear symmetry energy"
+    authors: "B.-A. Li, <strong>P. G. Krastev</strong>, D.-H. Wen, N.-B. Zhang"
+    journal: "Eur. Phys. J. A 55, 117 (2019)"
+    year: 2019
+    doi: "https://doi.org/10.1140/epja/i2019-12780-8"
+    topic: nuclear
+    abbr: "EPJ A"
+    arxiv: "1905.13175"
+    venue_url: "https://www.springer.com/10050"
+    preview: "/images/publications/pub-35-thumb.png"
+    preview_full: "/images/publications/pub-35-full.png"
+    caption: "Nuclear symmetry energy predicted by many-body theories with different interactions and energy density functionals"
+    keywords: ["symmetry energy", "neutron stars", "equation of state", "review"]
+    abstract: |
+      Determining the Equation of State (EOS) of dense neutron-rich nuclear matter is a shared goal of both nuclear physics and astrophysics. Except possible phase transitions, the density dependence of nuclear symmetry energy E<sub>sym</sub>(ρ) is the most uncertain part of the EOS of neutron-rich nucleonic matter especially at supra-saturation densities. Much progresses have been made in recent years in predicting the symmetry energy and understanding why it is still very uncertain using various microscopic nuclear many-body theories and phenomenological models. Simultaneously, significant progresses have also been made in probing the symmetry energy in both terrestrial nuclear laboratories and astrophysical observatories. In light of the GW170817 event as well as ongoing or planned nuclear experiments and astrophysical observations probing the EOS of dense neutron-rich matter, we review recent progresses and identify new challenges to the best knowledge we have on several selected topics critical for understanding astrophysical effects of the nuclear symmetry energy.
+    bibtex: |
+      @article{li2019epja,
+        author  = {Li, Bao-An and Krastev, Plamen G. and Wen, De-Hua and Zhang, Nai-Bo},
+        title   = {Towards understanding astrophysical effects of nuclear symmetry energy},
+        journal = {Eur. Phys. J. A},
+        volume  = {55},
+        pages   = {117},
+        year    = {2019},
+        doi     = {10.1140/epja/i2019-12780-8}
+      }
+
+  - number: 34
+    title: "Imprints of the nuclear symmetry energy on the tidal deformability of neutron stars"
+    authors: "<strong>P. G. Krastev</strong>, B.-A. Li"
+    journal: "J. Phys. G 46, 074001 (2019)"
+    year: 2019
+    doi: "https://doi.org/10.1088/1361-6471/ab1a7a"
+    topic: nuclear
+    arxiv: "1801.04620"
+    abbr: "J. Phys. G"
+    venue: "Journal of Physics G"
+    venue_url: "https://iopscience.iop.org/journal/0954-3899"
+    ref: "46, 074001"
+    preview: "/images/publications/symmetry-energy-tidal-thumb.png"
+    preview_full: "/images/publications/symmetry-energy-tidal-full.png"
+    caption: "Density dependence of the nuclear symmetry energy for varying high-density behavior"
+    keywords: ["symmetry energy", "tidal deformability", "neutron stars", "GW170817"]
+    abstract: |
+      Applying an equation of state (EOS) with its symmetric nuclear matter (SNM) contribution and low-density symmetry energy E<sub>sym</sub>(ρ) constrained by heavy-ion reaction data, we calculate the dimensionless tidal deformability Λ of neutron stars in coalescing binary systems. Corresponding to the partially constrained EOS that previously predicted a radius of 11.5 km ≤ R<sub>1.4</sub> ≤ 13.6 km for canonical neutron-star configurations, Λ is found to be in the range of 292 ≤ Λ<sub>1.4</sub> ≤ 680, consistent with the very recent observation of the GW170817 event. We investigate the effect of the high-density behavior of E<sub>sym</sub>(ρ) on the tidal properties of neutron stars and find that while Λ depends strongly on the details of the symmetry energy, different trends of E<sub>sym</sub>(ρ) lead to very similar values of Λ. In particular, the transition from stiff/soft to soft/stiff E<sub>sym</sub>(ρ) could yield the same Λ. Thus, measuring Λ alone may not determine completely the density dependence of the symmetry energy. Coherent analyses of the dense neutron-rich nuclear matter EOS underlying both nuclear laboratory experiments and astrophysical observations are therefore necessary to break this degeneracy and determine precisely the details of the E<sub>sym</sub>(ρ).
+    bibtex: |
+      @article{krastev2019jpg,
+        author  = {Krastev, Plamen G. and Li, Bao-An},
+        title   = {Imprints of the nuclear symmetry energy on the tidal deformability of neutron stars},
+        journal = {J. Phys. G: Nucl. Part. Phys.},
+        volume  = {46},
+        pages   = {074001},
+        year    = {2019},
+        doi     = {10.1088/1361-6471/ab1a7a}
+      }
+
+  - number: 33
+    title: "High-density nuclear symmetry energy extracted from astrophysical observations"
+    authors: "B.-A. Li, <strong>P. G. Krastev</strong>, D.-H. Wen, W.-J. Xie, N.-B. Zhang"
+    journal: "AIP Conf. Proc. 2127, 020018 (2019)"
+    year: 2019
+    doi: "https://doi.org/10.1063/1.5117808"
+    topic: nuclear
+    abbr: "AIP Conf."
+    venue_url: "https://pubs.aip.org/aip/acp"
+    preview: "/images/publications/pub-33-thumb.png"
+    preview_full: "/images/publications/pub-33-full.png"
+    caption: "Constant surfaces of neutron-star radius, maximum mass and causality in the high-density symmetry-energy parameter space (left) and the resulting constraint on the symmetry energy at twice saturation density (right)"
+    keywords: ["symmetry energy", "neutron stars", "equation of state"]
+    abstract: |
+      The density dependence of nuclear symmetry energy is the most uncertain part of the Equation of State (EOS) of neutron-rich nucleonic matter at supra-saturation densities. To pin down the latter has been a longstanding and shared goal of both nuclear physics and astrophysics. In this contribution, we summarize the main findings originally published in refs. [1, 2, 3, 4, 5] regarding (1) what we have learned so far about the radii of neutron stars and (2) what we have extracted about the high-density nuclear symmetry energy from the radii and the currently known maximum mass of neutron stars. For more details on these studies, we refer the reader to the original publications and/or the comprehensive review in ref. [6].
+    bibtex: |
+      @inproceedings{li2019aip,
+        author    = {Li, Bao-An and Krastev, Plamen G. and Wen, De-Hua and Xie, Wen-Jie and Zhang, Nai-Bo},
+        title     = {High-density nuclear symmetry energy extracted from astrophysical observations},
+        booktitle = {AIP Conf. Proc.},
+        volume    = {2127},
+        pages     = {020018},
+        year      = {2019},
+        doi       = {10.1063/1.5117808}
+      }
+
+  - number: 32
+    title: "Factorization in large-scale many-body calculations"
+    authors: "C. W. Johnson, W. E. Ormand, <strong>P. G. Krastev</strong>"
+    journal: "Comp. Phys. Comm. 184, 2761 (2013)"
+    year: 2013
+    doi: "https://doi.org/10.1016/j.cpc.2013.07.022"
+    topic: ai
+    arxiv: "1303.0905"
+    abbr: "CPC"
+    venue: "Computer Physics Communications"
+    venue_url: "https://www.sciencedirect.com/journal/computer-physics-communications"
+    ref: "184, 2761"
+    preview: "/images/publications/factorization-manybody-thumb.png"
+    preview_full: "/images/publications/factorization-manybody-full.png"
+    caption: "Factorized proton/neutron Slater-determinant basis for large-scale shell-model calculations"
+    keywords: ["many-body physics", "shell model", "HPC", "algorithms"]
+    abstract: |
+      One approach for solving interacting many-fermion systems is the configuration-interaction method, also sometimes called the interacting shell model, where one finds eigenvalues of the Hamiltonian in a many-body basis of Slater determinants (antisymmeterized products of single-particle wavefunctions). The resulting Hamiltonian matrix is typically very sparse, but for large systems the nonzero matrix elements can nonetheless require terabytes or more of storage. An alternate algorithm, applicable to a broad class of systems with symmetry, in our case rotational invariance, is to exactly factorize both the basis and the interaction using additive/multiplicative quantum numbers; such an algorithm can reduce the storage requirements by an order of magnitude or more. We discuss factorization in general as well as in the context of a specific configuration-interaction code, BIGSTICK, which runs both on serial and parallel machines.
+    bibtex: |
+      @article{johnson2013cpc,
+        author  = {Johnson, Calvin W. and Ormand, W. Erich and Krastev, Plamen G.},
+        title   = {Factorization in large-scale many-body calculations},
+        journal = {Comp. Phys. Comm.},
+        volume  = {184},
+        pages   = {2761},
+        year    = {2013},
+        doi     = {10.1016/j.cpc.2013.07.022}
+      }
+
+  - number: 31
+    title: "Imprints of nuclear symmetry energy on properties of neutron stars"
+    authors: "B.-A. Li, L.-W. Chen, M. Gearheart, J. Hooker, C. M. Ko, <strong>P. G. Krastev</strong>, et al."
+    journal: "J. Phys. Conf. Ser. 312, 042006 (2011)"
+    year: 2011
+    doi: "https://doi.org/10.1088/1742-6596/312/4/042006"
+    topic: nuclear
+    abbr: "JPCS"
+    arxiv: "1103.4652"
+    venue_url: "https://iopscience.iop.org/journal/1742-6596"
+    preview: "/images/publications/pub-31-thumb.png"
+    preview_full: "/images/publications/pub-31-full.png"
+    caption: "Density slope versus magnitude of the symmetry energy at normal density from several analyses of nuclear data"
+    keywords: ["symmetry energy", "neutron stars", "equation of state"]
+    abstract: |
+      Significant progress has been made in recent years in constraining the density dependence of nuclear symmetry energy using terrestrial nuclear laboratory data. Around and below the nuclear matter saturation density, the experimental constraints start to merge in a relatively narrow region. At supra-saturation densities, there are, however, still large uncertainties. After summarizing the latest experimental constraints on the density dependence of nuclear symmetry energy, we highlight a few recent studies examining imprints of nuclear symmetry energy on the binding energy, energy release during hadron-quark phase transitions as well as the w-mode frequency and damping time of gravitational wave emission of neutron stars.
+    bibtex: |
+      @inproceedings{li2011jphys,
+        author    = {Li, Bao-An and Chen, Lie-Wen and Gearheart, Michael and Hooker, J. and Ko, Che Ming and Krastev, Plamen G. and others},
+        title     = {Imprints of nuclear symmetry energy on properties of neutron stars},
+        booktitle = {J. Phys. Conf. Ser.},
+        volume    = {312},
+        pages     = {042006},
+        year      = {2011}
+      }
+
+  - number: 30
+    title: "Imprints of the nuclear symmetry energy on gravitational waves from deformed pulsars"
+    authors: "B.-A. Li, <strong>P. G. Krastev</strong>"
+    journal: "Int. J. Mod. Phys. E 19, 1694 (2010)"
+    year: 2010
+    doi: "https://doi.org/10.1142/S0218301310016119"
+    topic: gw
+    abbr: "IJMPE"
+    venue_url: "https://www.worldscientific.com/worldscinet/ijmpe"
+    keywords: ["symmetry energy", "gravitational waves", "pulsars"]
+    abstract: |
+      The density dependence of nuclear symmetry energy is a critical input for understanding many interesting phenomena in astrophysics and cosmology. We report here effects of the nuclear symmetry energy partially constrained by terrestrial laboratory experiments on the strength of gravitational waves (GWs) from deformed pulsars at both low and high rotational frequencies.
+    bibtex: |
+      @article{li2010ijmpe1,
+        author  = {Li, Bao-An and Krastev, Plamen G.},
+        title   = {Imprints of the nuclear symmetry energy on gravitational waves from deformed pulsars},
+        journal = {Int. J. Mod. Phys. E},
+        volume  = {19},
+        pages   = {1694},
+        year    = {2010}
+      }
+
+  - number: 29
+    title: "Effects of the nuclear symmetry energy on gravitational waves from the axial w-modes of isolated neutron stars"
+    authors: "D.-H. Wen, B.-A. Li, <strong>P. G. Krastev</strong>"
+    journal: "Int. J. Mod. Phys. E 19, 1712 (2010)"
+    year: 2010
+    doi: "https://doi.org/10.1142/S0218301310016132"
+    topic: gw
+    abbr: "IJMPE"
+    venue_url: "https://www.worldscientific.com/worldscinet/ijmpe"
+    keywords: ["symmetry energy", "gravitational waves", "w-modes", "neutron stars"]
+    abstract: |
+      The frequencies and damping times of the axial w-mode oscillations of neutron stars are investigated using a nuclear equation of state (EOS) partially constrained by the available terrestrial laboratory data. It is found that the nuclear symmetry energy E<sub>sym</sub>(ρ), especially its high density behavior, plays an important role in determining both the eigen-frequencies and the damping times of these oscillations.
+    bibtex: |
+      @article{wen2010ijmpe,
+        author  = {Wen, De-Hua and Li, Bao-An and Krastev, Plamen G.},
+        title   = {Effects of the nuclear symmetry energy on gravitational waves from the axial $w$-modes of isolated neutron stars},
+        journal = {Int. J. Mod. Phys. E},
+        volume  = {19},
+        pages   = {1712},
+        year    = {2010}
+      }
+
+  - number: 28
+    title: "Sensitivity analysis of random two-body interactions"
+    authors: "C. Johnson, <strong>P. G. Krastev</strong>"
+    journal: "Phys. Rev. C 81, 054303 (2010)"
+    year: 2010
+    doi: "https://doi.org/10.1103/PhysRevC.81.054303"
+    topic: nuclear
+    abbr: "PRC"
+    arxiv: "1002.1693"
+    venue_url: "https://journals.aps.org/prc/"
+    preview: "/images/publications/pub-28-thumb.png"
+    preview_full: "/images/publications/pub-28-full.png"
+    caption: "Eigenvalue spectra from a singular-value decomposition of the sensitivity matrix for the two-body random ensemble"
+    keywords: ["shell model", "random interactions", "sensitivity analysis", "many-body physics"]
+    abstract: |
+      The input to the configuration-interaction shell model includes many dozens or hundreds of independent two-body matrix elements. Previous studies have shown that when fitting to experimental low-lying spectra, the greatest sensitivity is to only a few linear combinations of matrix elements. Here we consider interactions drawn from the two-body random ensemble, or TBRE, and find that the low-lying spectra are also most sensitive to only a few linear combinations of two-body matrix elements, in a fashion nearly indistinguishable from an interaction empirically fit to data. We find in particular the spectra for both the random and empirical interactions are sensitive to similar matrix elements, which we analyze using monopole and contact interactions.
+    bibtex: |
+      @article{johnson2010prc,
+        author  = {Johnson, Calvin and Krastev, Plamen G.},
+        title   = {Sensitivity analysis of random two-body interactions},
+        journal = {Phys. Rev. C},
+        volume  = {81},
+        pages   = {054303},
+        year    = {2010},
+        doi     = {10.1103/PhysRevC.81.054303}
+      }
+
+  - number: 27
+    title: "Imprint of nuclear symmetry energy on gravitational waves from the axial w-mode of neutron stars"
+    authors: "D.-H. Wen, B.-A. Li, <strong>P. G. Krastev</strong>"
+    journal: "Phys. Rev. C 80, 025801 (2009)"
+    year: 2009
+    doi: "https://doi.org/10.1103/PhysRevC.80.025801"
+    topic: gw
+    abbr: "PRC"
+    arxiv: "0902.4702"
+    venue_url: "https://journals.aps.org/prc/"
+    preview: "/images/publications/pub-27-thumb.png"
+    preview_full: "/images/publications/pub-27-full.png"
+    caption: "Frequencies of the wI-mode (a) and wII-mode (b) as a function of neutron-star mass"
+    keywords: ["symmetry energy", "gravitational waves", "w-modes", "neutron stars"]
+    abstract: |
+      The eigen-frequencies of the axial w-modes of oscillating neutron stars are studied using the continued fraction method with an Equation of State (EOS) partially constrained by the recent terrestrial nuclear laboratory data. It is shown that the density dependence of the nuclear symmetry energy E<sub>sym</sub>(ρ) affects significantly both the frequencies and the damping times of these modes. Besides confirming the previously found universal behavior of the mass-scaled eigen-frequencies as functions of the compactness of neutron stars, we explored several alternative universal scaling functions. Moreover, the w<sub>II</sub>-mode is found to exist only for neutron stars having a compactness of M/R≥ 0.1078 independent of the EOS used.
+    bibtex: |
+      @article{wen2009prc,
+        author  = {Wen, De-Hua and Li, Bao-An and Krastev, Plamen G.},
+        title   = {Imprint of nuclear symmetry energy on gravitational waves from the axial $w$-mode of neutron stars},
+        journal = {Phys. Rev. C},
+        volume  = {80},
+        pages   = {025801},
+        year    = {2009},
+        doi     = {10.1103/PhysRevC.80.025801}
+      }
+
+  - number: 26
+    title: "Non-inertial effects in fusion reactions of astrophysical interest"
+    authors: "C. A. Bertulani, J. T. Huang, <strong>P. G. Krastev</strong>"
+    journal: "Mod. Phys. Lett. A 24, 1109 (2009)"
+    year: 2009
+    doi: "https://doi.org/10.1142/S0217732309030631"
+    topic: nuclear
+    abbr: "MPLA"
+    arxiv: "0711.0413"
+    venue_url: "https://www.worldscientific.com/worldscinet/mpla"
+    preview: "/images/publications/pub-26-thumb.png"
+    preview_full: "/images/publications/pub-26-full.png"
+    caption: "Suppression factor from non-inertial effects for fusion of protons on chlorine at E = 0.1 MeV, versus gravitational field"
+    keywords: ["fusion reactions", "nuclear astrophysics", "gravitation"]
+    abstract: |
+      We discuss the effects of non-inertial motion in reactions occurring in laboratory, stars, and elsewhere. It is demonstrated that non-inertial effects due to large accelerations during nuclear collisions might have appreciable effects nuclear and atomic transitions. We also explore the magnitude of the corrections induced by strong gravitational fields on nuclear reactions in massive, compact stars, and the neighborhood of black holes.
+    bibtex: |
+      @article{bertulani2009mpla,
+        author  = {Bertulani, Carlos A. and Huang, J. T. and Krastev, Plamen G.},
+        title   = {Non-inertial effects in fusion reactions of astrophysical interest},
+        journal = {Mod. Phys. Lett. A},
+        volume  = {24},
+        pages   = {1109},
+        year    = {2009}
+      }
+
+  - number: 25
+    title: "Constraining the EOS of neutron-rich nuclear matter and properties of neutron stars with heavy-ion reactions"
+    authors: "B.-A. Li, L.-W. Chen, C. M. Ko, <strong>P. G. Krastev</strong>, et al."
+    journal: "AIP Conf. Proc. 1128, 131 (2008)"
+    year: 2008
+    doi: "https://doi.org/10.1063/1.3146208"
+    topic: nuclear
+    abbr: "AIP Conf."
+    arxiv: "0902.3284"
+    venue_url: "https://pubs.aip.org/aip/acp"
+    preview: "/images/publications/pub-25-thumb.png"
+    preview_full: "/images/publications/pub-25-full.png"
+    caption: "Degree of isospin diffusion 1 − Ri as a function of the slope parameter L of the symmetry energy"
+    keywords: ["equation of state", "heavy-ion reactions", "symmetry energy", "neutron stars"]
+    abstract: |
+      Heavy-ion reactions especially those induced by radioactive beams provide useful information about the density dependence of the nuclear symmetry energy, thus the Equation of State of neutron-rich nuclear matter, relevant for many astrophysical studies. The latest developments in constraining the symmetry energy at both sub- and supra-saturation densities from analyses of the isopsin diffusion and the π<sup>-</sup>/π<sup>+</sup> ratio in heavy-ion collisions using the IBUU04 transport model are discussed. Astrophysical ramifications of the partially constrained symmetry energy on properties of neutron star crusts, gravitational waves emitted by deformed pulsars and the w-mode oscillations of neutron stars are presented briefly.
+    bibtex: |
+      @inproceedings{li2008aip,
+        author    = {Li, Bao-An and Chen, Lie-Wen and Ko, Che Ming and Krastev, Plamen G. and others},
+        title     = {Constraining the {EOS} of neutron-rich nuclear matter and properties of neutron stars with heavy-ion reactions},
+        booktitle = {AIP Conf. Proc.},
+        volume    = {1128},
+        pages     = {131},
+        year      = {2008},
+        doi       = {10.1063/1.3146208}
+      }
+
+  - number: 24
+    title: "Nuclear limits on gravitational waves from elliptically deformed pulsars"
+    authors: "<strong>P. G. Krastev</strong>, B.-A. Li, A. Worley"
+    journal: "Phys. Lett. B 668, 1 (2008)"
+    year: 2008
+    doi: "https://doi.org/10.1016/j.physletb.2008.07.105"
+    topic: gw
+    abbr: "PLB"
+    arxiv: "0805.1973"
+    venue_url: "https://www.sciencedirect.com/journal/physics-letters-b"
+    preview: "/images/publications/pub-24-thumb.png"
+    preview_full: "/images/publications/pub-24-full.png"
+    caption: "Ellipticity as a function of neutron-star mass"
+    keywords: ["gravitational waves", "pulsars", "symmetry energy", "equation of state"]
+    abstract: |
+      Gravitational radiation is a fundamental prediction of General Relativity. Elliptically deformed pulsars are among the possible sources emitting gravitational waves (GWs) with a strain-amplitude dependent upon the star's quadrupole moment, rotational frequency, and distance from the detector. We show that the gravitational wave strain amplitude h<sub>0</sub> depends strongly on the equation of state of neutron-rich stellar matter. Applying an equation of state with symmetry energy constrained by recent nuclear laboratory data, we set an upper limit on the strain-amplitude of GWs produced by elliptically deformed pulsars. Depending on details of the EOS, for several millisecond pulsars at distances 0.18kpc to 0.35kpc from Earth, the <em>maximal</em> h<sub>0</sub> is found to be in the range of [0.4-1.5]× 10<sup>-24</sup>. This prediction serves as the first <em>direct</em> nuclear constraint on the gravitational radiation. Its implications are discussed.
+    bibtex: |
+      @article{krastev2008plb668,
+        author  = {Krastev, Plamen G. and Li, Bao-An and Worley, Aaron},
+        title   = {Nuclear limits on gravitational waves from elliptically deformed pulsars},
+        journal = {Phys. Lett. B},
+        volume  = {668},
+        pages   = {1},
+        year    = {2008},
+        doi     = {10.1016/j.physletb.2008.08.040}
+      }
+
+  - number: 23
+    title: "Nuclear constraints on the moments of inertia of neutron stars"
+    authors: "A. Worley, <strong>P. G. Krastev</strong>, B.-A. Li"
+    journal: "Astrophys. J. 685, 390 (2008)"
+    year: 2008
+    doi: "https://doi.org/10.1086/589823"
+    topic: nuclear
+    abbr: "ApJ"
+    arxiv: "0801.1653"
+    venue_url: "https://iopscience.iop.org/apj"
+    preview: "/images/publications/pub-23-thumb.png"
+    preview_full: "/images/publications/pub-23-full.png"
+    caption: "Total moment of inertia of neutron stars"
+    keywords: ["moment of inertia", "neutron stars", "symmetry energy", "equation of state"]
+    abstract: |
+      Properties and structure of neutron stars are determined by the equation of state (EOS) of neutron-rich stellar matter. While the collective flow and particle production in relativistic heavy-ion collisions have constrained tightly the EOS of symmetric nuclear matter up to about five times the normal nuclear matter density, the more recent experimental data on isospin-diffusion and isoscaling in heavy-ion collisions at intermediate energies have constrained considerably the density dependence of the nuclear symmetry energy at subsaturation densities. Although there are still many uncertainties and challenges to pin down completely the EOS of neutron-rich nuclear matter, the heavy-ion reaction experiments in terrestrial laboratories have limited the EOS of neutron-rich nuclear matter in a range much narrower than that spanned by various EOSs currently used in astrophysical studies in the literature. These nuclear physics constraints could thus provide more reliable information about properties of neutron stars. Within well established formalisms using the nuclear constrained EOSs we study the moments of inertia of neutron stars. We put the special emphasis on the component A of the extremely relativistic double neutron star system PSR J0737-3039. Its moment of inertia is found to be between 1.30 and 1.63 (×10<sup>45</sup>g cm<sup>2</sup>). Moreover, the transition density at the crust-core boundary is shown to be in the narrow range of ρ<sub>t</sub>=[0.091-0.093](fm<sup>-3</sup>).
+    bibtex: |
+      @article{worley2008apj685,
+        author  = {Worley, Aaron and Krastev, Plamen G. and Li, Bao-An},
+        title   = {Nuclear constraints on the moments of inertia of neutron stars},
+        journal = {Astrophys. J.},
+        volume  = {685},
+        pages   = {390},
+        year    = {2008},
+        doi     = {10.1086/589823}
+      }
+
+  - number: 22
+    title: "Constraining properties of rapidly rotating neutron stars using data from heavy-ion collisions"
+    authors: "<strong>P. G. Krastev</strong>, B.-A. Li, A. Worley"
+    journal: "Astrophys. J. 676, 1170 (2008)"
+    year: 2008
+    doi: "https://doi.org/10.1086/528736"
+    topic: nuclear
+    abbr: "ApJ"
+    arxiv: "0709.3621"
+    venue_url: "https://iopscience.iop.org/apj"
+    preview: "/images/publications/pub-22-thumb.png"
+    preview_full: "/images/publications/pub-22-full.png"
+    caption: "Mass–radius relation for static and Keplerian sequences, with the EXO 0748-676 constraint"
+    keywords: ["rotating neutron stars", "heavy-ion collisions", "equation of state"]
+    abstract: |
+      Properties, structure, and thermal evolution of neutron stars are determined by the equation of state of stellar matter. Recent data on isospin-diffusion and isoscaling in heavy-ion collisions at intermediate energies as well as the size of neutron skin in <sup>208</sup>Pb have constrained considerably the density dependence of the nuclear symmetry energy and, in turn, the equation of state of neutron-rich nucleonic matter. These constraints could provide useful information about the global properties of rapidly rotating neutron stars. Models of rapidly rotating neutron stars are constructed applying several nucleonic equations of state. Particular emphasis is placed on configurations rotating rigidly at 716 and 1122Hz. The range of allowed hydrostatic equilibrium solutions is determined and tested for stability. The effect of rotation on the internal composition and thermal properties of neutron stars is also examined. At a given rotational frequency, each equation of state yields a range of possible neutron stars configurations restricted by the Keplerian (mass-shedding) limit, corresponding to the maximal circumferential radius, and the limit due to the onset of instabilities with respect to axial-symmetric perturbations, corresponding to the minimal equatorial radius of a stable neutron star model. We show that the mass of a neutron star rotating uniformly at 1122Hz is between 1.7 and 2.1M<sub>⊙</sub>. Central stellar density and proton fraction decrease with increasing rotational frequency with respect to static models, and depending on the exact stellar mass and angular velocity, can drop below the Direct Urca threshold thus closing the fast cooling channel.
+    bibtex: |
+      @article{krastev2008apj676,
+        author  = {Krastev, Plamen G. and Li, Bao-An and Worley, Aaron},
+        title   = {Constraining properties of rapidly rotating neutron stars using data from heavy-ion collisions},
+        journal = {Astrophys. J.},
+        volume  = {676},
+        pages   = {1170},
+        year    = {2008},
+        doi     = {10.1086/527489}
+      }
+
+  - number: 21
+    title: "Constraining properties of neutron stars with heavy-ion reactions in terrestrial laboratories"
+    authors: "B.-A. Li, L.-W. Chen, C. M. Ko, <strong>P. G. Krastev</strong>, A. W. Steiner, G.-C. Yong"
+    journal: "J. Phys. G 35, 014044 (2008)"
+    year: 2008
+    doi: "https://doi.org/10.1088/0954-3899/35/1/014044"
+    topic: nuclear
+    abbr: "J. Phys. G"
+    arxiv: "0705.2999"
+    venue_url: "https://iopscience.iop.org/journal/0954-3899"
+    preview: "/images/publications/pub-21-thumb.png"
+    preview_full: "/images/publications/pub-21-full.png"
+    caption: "Density dependence of the nuclear symmetry energy from the MDI interaction and other many-body theories"
+    keywords: ["neutron stars", "heavy-ion reactions", "symmetry energy"]
+    abstract: |
+      Heavy-ion reactions provide a unique means to investigate the equation of state (EOS) of neutron-rich nuclear matter, especially the density dependence of the nuclear symmetry energy E<sub>sym</sub>(ρ). The latter plays an important role in understanding many key issues in both nuclear physics and astrophysics. Recent analyses of heavy-ion reactions have already put a stringent constraint on the E<sub>sym</sub>(ρ) around the saturation density. This subsequently allowed us to constrain significantly the radii and cooling mechanisms of neutron stars as well as the possible changing rate of the gravitational constant G.
+    bibtex: |
+      @article{li2008jpg,
+        author  = {Li, Bao-An and Chen, Lie-Wen and Ko, Che Ming and Krastev, Plamen G. and Steiner, Andrew W. and Yong, Gao-Chan},
+        title   = {Constraining properties of neutron stars with heavy-ion reactions in terrestrial laboratories},
+        journal = {J. Phys. G},
+        volume  = {35},
+        pages   = {014044},
+        year    = {2008}
+      }
+
+  - number: 20
+    title: "Constraining a possible time variation of the gravitational constant G with terrestrial nuclear laboratory data"
+    authors: "<strong>P. G. Krastev</strong>, B.-A. Li"
+    journal: "Phys. Rev. C 76, 055804 (2007)"
+    year: 2007
+    doi: "https://doi.org/10.1103/PhysRevC.76.055804"
+    topic: nuclear
+    abbr: "PRC"
+    arxiv: "nucl-th/0702080"
+    venue_url: "https://journals.aps.org/prc/"
+    preview: "/images/publications/pub-20-thumb.png"
+    preview_full: "/images/publications/pub-20-full.png"
+    caption: "Mass–radius relation; the shaded region shows the mass constraint from Hotan et al."
+    keywords: ["gravitational constant", "neutron stars", "symmetry energy", "nuclear data"]
+    abstract: |
+      Testing the constancy of the gravitational constant G has been a longstanding fundamental question in natural science. As first suggested by Jofré, Reisenegger and Fernández [1], Dirac's hypothesis of a decreasing gravitational constant G with time due to the expansion of the Universe would induce changes in the composition of neutron stars, causing dissipation and internal heating. Eventually, neutron stars reach their quasi-stationary states where cooling due to neutrino and photon emissions balances the internal heating. The correlation of surface temperatures and radii of some old neutron stars may thus carry useful information about the changing rate of G. Using the density dependence of the nuclear symmetry energy constrained by recent terrestrial laboratory data on isospin diffusion in heavy-ion reactions at intermediate energies and the size of neutron skin in <sup>208</sup>Pb within the gravitochemical heating formalism, we obtain an upper limit of the relative changing rate of |Ġ/G|≤4× 10<sup>-12</sup>yr<sup>-1</sup> consistent with the best available estimates in the literature.
+    bibtex: |
+      @article{krastev2007prc76,
+        author  = {Krastev, Plamen G. and Li, Bao-An},
+        title   = {Constraining a possible time variation of the gravitational constant $G$ with terrestrial nuclear laboratory data},
+        journal = {Phys. Rev. C},
+        volume  = {76},
+        pages   = {055804},
+        year    = {2007},
+        doi     = {10.1103/PhysRevC.76.055804}
+      }
+
+  - number: 19
+    title: "Spin-polarized neutron matter within the Dirac-Brueckner-Hartree-Fock approach"
+    authors: "F. Sammarruca, <strong>P. G. Krastev</strong>"
+    journal: "Phys. Rev. C 75, 034315 (2007)"
+    year: 2007
+    doi: "https://doi.org/10.1103/PhysRevC.75.034315"
+    topic: nuclear
+    abbr: "PRC"
+    arxiv: "nucl-th/0607029"
+    venue_url: "https://journals.aps.org/prc/"
+    preview: "/images/publications/pub-19-thumb.png"
+    preview_full: "/images/publications/pub-19-full.png"
+    caption: "Angular dependence of the single-particle potential for spin-up and spin-down neutrons"
+    keywords: ["spin-polarized matter", "neutron matter", "DBHF"]
+    abstract: |
+      The relation between energy and density (known as the nuclear equation of state) plays a major role in a variety of nuclear and astrophysical systems. Spin and isospin asymmetries can have a dramatic impact on the equation of state and possibly alter its stability conditions. An example is the possible manifestation of ferromagnetic instabilities, which would indicate the existence, at a certain density, of a spin-polarized state with lower energy than the unpolarized one. This issue is being discussed extensively in the literature and the conclusions are presently very model dependent. We will report and discuss our recent progress in the study of spin-polarized neutron matter. The approach we take is microscopic and relativistic. The calculated neutron matter properties are derived from realistic nucleon-nucleon interactions. This makes it possible to understand the nature of the EOS properties in terms of specific features of the nuclear force model.
+    bibtex: |
+      @article{sammarruca2007prc75,
+        author  = {Sammarruca, Francesca and Krastev, Plamen G.},
+        title   = {Spin-polarized neutron matter within the Dirac-Brueckner-Hartree-Fock approach},
+        journal = {Phys. Rev. C},
+        volume  = {75},
+        pages   = {034315},
+        year    = {2007},
+        doi     = {10.1103/PhysRevC.75.034315}
+      }
+
+  - number: 18
+    title: "Neutron star properties and the equation of state of neutron-rich matter"
+    authors: "<strong>P. G. Krastev</strong>, F. Sammarruca"
+    journal: "Phys. Rev. C 74, 025808 (2006)"
+    year: 2006
+    doi: "https://doi.org/10.1103/PhysRevC.74.025808"
+    topic: nuclear
+    arxiv: "nucl-th/0601065"
+    abbr: "PRC"
+    venue: "Physical Review C"
+    venue_url: "https://journals.aps.org/prc/"
+    ref: "74, 025808"
+    preview: "/images/publications/neutron-star-eos-2006-thumb.png"
+    preview_full: "/images/publications/neutron-star-eos-2006-full.png"
+    caption: "Energy per nucleon vs. Fermi momentum from DBHF/BHF calculations with Bonn potentials"
+    keywords: ["equation of state", "neutron stars", "DBHF", "nuclear forces"]
+    abstract: |
+      We calculate total masses and radii of neutron stars (NS) for pure neutron matter and nuclear matter in beta-equilibrium. We apply a relativistic nuclear matter equation of state (EOS) derived from Dirac-Brueckner-Hartree-Fock (DBHF) calculations. We use realistic nucleon-nucleon (NN) interactions defined in the framework of the meson exchange potential models. Our results are compared with other theoretical predictions and recent observational data. Suggestions for further study are discussed.
+    bibtex: |
+      @article{krastev2006prc74,
+        author  = {Krastev, Plamen G. and Sammarruca, Francesca},
+        title   = {Neutron star properties and the equation of state of neutron-rich matter},
+        journal = {Phys. Rev. C},
+        volume  = {74},
+        pages   = {025808},
+        year    = {2006},
+        doi     = {10.1103/PhysRevC.74.025808}
+      }
+
+  - number: 17
+    title: "Effective nucleon-nucleon cross sections in symmetric and asymmetric nuclear matter"
+    authors: "F. Sammarruca, <strong>P. Krastev</strong>"
+    journal: "Phys. Rev. C 73, 014001 (2006)"
+    year: 2006
+    doi: "https://doi.org/10.1103/PhysRevC.73.014001"
+    topic: nuclear
+    abbr: "PRC"
+    arxiv: "nucl-th/0509011"
+    venue_url: "https://journals.aps.org/prc/"
+    preview: "/images/publications/pub-17-thumb.png"
+    preview_full: "/images/publications/pub-17-full.png"
+    caption: "In-medium pp cross sections in symmetric nuclear matter from DBHF, plotted from Table I of the paper"
+    keywords: ["nucleon-nucleon cross sections", "asymmetric matter", "DBHF"]
+    abstract: |
+      Following a recent work, we present numerical results for total two-nucleon effective cross sections in isospin symmetric and asymmetric matter. The present calculations include the additional effect of Pauli blocking of the final states.
+    bibtex: |
+      @article{sammarruca2006prc73,
+        author  = {Sammarruca, Francesca and Krastev, Plamen},
+        title   = {Effective nucleon-nucleon cross sections in symmetric and asymmetric nuclear matter},
+        journal = {Phys. Rev. C},
+        volume  = {73},
+        pages   = {014001},
+        year    = {2006},
+        doi     = {10.1103/PhysRevC.73.014001}
+      }
+
+  - number: 16
+    title: "Predicting the single-proton/neutron potentials in asymmetric nuclear matter"
+    authors: "F. Sammarruca, W. Barredo, <strong>P. Krastev</strong>"
+    journal: "Phys. Rev. C 71, 064306 (2005)"
+    year: 2005
+    doi: "https://doi.org/10.1103/PhysRevC.71.064306"
+    topic: nuclear
+    abbr: "PRC"
+    arxiv: "nucl-th/0411053"
+    venue_url: "https://journals.aps.org/prc/"
+    preview: "/images/publications/pub-16-thumb.png"
+    preview_full: "/images/publications/pub-16-full.png"
+    caption: "DBHF versus BHF predictions of the single-neutron (upper) and single-proton (lower) potentials"
+    keywords: ["single-particle potentials", "asymmetric matter", "DBHF", "BHF"]
+    abstract: |
+      We discuss the one-body potentials for protons and neutrons obtained from Dirac-Brueckner-Hartree-Fock calculations of neutron-rich matter, in particular their dependence upon the degree of proton/neutron asymmetry. The closely related symmetry potential is compared with empirical information from the isovector component of the nuclear optical potential.
+    bibtex: |
+      @article{sammarruca2005prc71,
+        author  = {Sammarruca, Francesca and Barredo, Wilfredo and Krastev, Plamen},
+        title   = {Predicting the single-proton/neutron potentials in asymmetric nuclear matter},
+        journal = {Phys. Rev. C},
+        volume  = {71},
+        pages   = {064306},
+        year    = {2005},
+        doi     = {10.1103/PhysRevC.71.064306}
+      }
+
+  - number: 15
+    title: "Convection during strong driving in MHD simulations: Evolution of flux-tube volume"
+    authors: "<strong>P. Krastev</strong>, R. E. Lopez, S. Hernandez, M. Wiltberger"
+    journal: "Adv. Space Res. 36, 1855 (2005)"
+    year: 2005
+    doi: "https://doi.org/10.1016/j.asr.2005.07.061"
+    topic: plasma
+    abbr: "ASR"
+    venue_url: "https://www.sciencedirect.com/journal/advances-in-space-research"
+    preview: "/images/publications/pub-15-thumb.png"
+    preview_full: "/images/publications/pub-15-full.png"
+    caption: "Simulated northern polar cap flux (top) and flux-tube volume at 10 Earth radii (bottom) during the January 10, 1997 magnetic storm"
+    keywords: ["MHD simulations", "magnetosphere", "space physics"]
+    abstract: |
+      In this work, we examine convection during very strong driving during magnetic storms using global MHD simulations of the interaction of the solar wind with the terrestrial magnetosphere. Specifically, we examine the variation of the flux tube volume along the midnight meridian using the simulation of the January 10, 1997, magnetic storm. We find that during substorm-like periods in the simulation, the flux tube volume varies significantly, rising during the growth phase and shrinking during the expansion phase. During main phase of the storm, the flux tube volume grows and remains at elevated values. We suggest that this is an important feature of convection during storms.
+    bibtex: |
+      @article{krastev2005asr,
+        author  = {Krastev, Plamen and Lopez, Ramon E. and Hernandez, S. and Wiltberger, M.},
+        title   = {Convection during strong driving in {MHD} simulations: {Evolution} of flux-tube volume},
+        journal = {Adv. Space Res.},
+        volume  = {36},
+        pages   = {1855},
+        year    = {2005},
+        doi     = {10.1016/j.asr.2005.03.112}
+      }
+
+book_chapters:
+  - number: 14
+    title: "Nuclear constraints on gravitational waves from deformed pulsars"
+    authors: "<strong>P. G. Krastev</strong>, B.-A. Li"
+    journal: "In: Gravitational Waves: Exploration, Insights and Detection, NOVA Science Publishers (2017)"
+    year: 2017
+    arxiv: "1607.05373"
+    topic: gw
+    abbr: "Book"
+    preview: "/images/publications/pub-14-thumb.png"
+    preview_full: "/images/publications/pub-14-full.png"
+    caption: "Neutron-star quadrupole moment as a function of stellar mass"
+    keywords: ["gravitational waves", "pulsars", "symmetry energy"]
+    abstract: |
+      The recent direct detection of gravitational waves (GWs) from binary black hole mergers (2016, Phys. Rev. Lett. 116, no. 6, 061102; no. 24, 241103) opens up an entirely new non-electromagnetic window into the Universe making it possible to probe physics that has been hidden or dark to electromagnetic observations. In addition to cataclysmic events involving black holes, GWs can be triggered by physical processes and systems involving neutron stars. Properties of neutron stars are largely determined by the equation of state (EOS) of neutron-rich matter, which is the major ingredient in calculating the stellar structure and properties of related phenomena, such as gravitational wave emission from elliptically deformed pulsars and neutron star binaries. Although the EOS of neutron-rich matter is still rather uncertain mainly due to the poorly known density dependence of nuclear symmetry energy at high densities, significant progress has been made recently in constraining the symmetry energy using data from terrestrial nuclear laboratories. These constraints could provide useful information on the limits of GWs expected from neutron stars. Here after briefly reviewing our previous work on constraining gravitational radiation from elliptically deformed pulsars with terrestrial nuclear laboratory data in light of the recent gravitational wave detection, we estimate the maximum gravitational wave strain amplitude, using an optimistic value for the breaking strain of the neutron star crust, for 15 pulsars at distances 0.16 kpc to 0.91 kpc from Earth, and find it to be in the range of [0.2-31.1]× 10<sup>-24</sup>, depending on the details of the EOS used to compute the neutron star properties. Implications are discussed.
+    bibtex: |
+      @incollection{krastev2017novagw,
+        author    = {Krastev, Plamen G. and Li, Bao-An},
+        title     = {Nuclear constraints on gravitational waves from deformed pulsars},
+        booktitle = {Gravitational Waves: Exploration, Insights and Detection},
+        editor    = {Carson, I.},
+        publisher = {NOVA Science Publishers},
+        year      = {2017},
+        isbn      = {978-1-53612-257-2},
+        eprint    = {1607.05373},
+        archivePrefix = {arXiv}
+      }
+
+  - number: 13
+    title: "Nuclear limits on properties of pulsars and gravitational waves"
+    authors: "<strong>P. G. Krastev</strong>, B.-A. Li"
+    journal: "In: Pulsars: Theory, Categories and Applications, NOVA Science Publishers (2010)"
+    year: 2010
+    arxiv: "1001.0353"
+    topic: gw
+    abbr: "Book"
+    preview: "/images/publications/pub-13-thumb.png"
+    preview_full: "/images/publications/pub-13-full.png"
+    caption: "Density dependence of the nuclear symmetry energy for different values of the parameter x in the MDI interaction"
+    keywords: ["pulsars", "gravitational waves", "neutron stars", "review"]
+    abstract: |
+      Pulsars are among the most mysterious astrophysical objects in the Universe and are believed to be rotating neutron stars formed in supernova explosions. They are unique testing grounds of dense matter theories and gravitational physics and also provide links among nuclear physics, particle physics and General Relativity. Neutron stars may exhibit some of the most extreme and exotic characteristics that could not be found elsewhere in the Universe. Their properties are largely determined by the equation of state (EOS) of neutron-rich matter, which is the chief ingredient in calculating neutron star structure and properties of related phenomena, such as gravitational wave emission from deformed pulsars. Presently, the EOS of neutron-rich matter is still very uncertain mainly due to the poorly known density dependence of the nuclear symmetry energy especially at supra-saturation densities. Nevertheless, significant progress has been made recently in constraining the density dependence of the nuclear symmetry energy mostly at sub-saturation densities using terrestrial nuclear reactions. While there are still some uncertainties especially at supra-saturation densities, these constraints could provide useful information on the limits of the global properties of pulsars and the gravitational waves to be expected from them. Here we review our recent work on constraining properties of pulsars and gravitational radiation with data from terrestrial nuclear laboratories.
+    bibtex: |
+      @incollection{krastev2010novapulsar,
+        author    = {Krastev, Plamen G. and Li, Bao-An},
+        title     = {Nuclear limits on properties of pulsars and gravitational waves},
+        booktitle = {Pulsars: Theory, Categories and Applications},
+        editor    = {Morozov, A. D.},
+        publisher = {NOVA Science Publishers},
+        year      = {2010},
+        isbn      = {978-1-61668-919-3},
+        eprint    = {1001.0353},
+        archivePrefix = {arXiv}
+      }
+
+proceedings:
+  - number: 12
+    title: "Constraining the density dependence of nuclear symmetry energy with heavy-ion reactions and its astrophysical impact"
+    authors: "B.-A. Li, L.-W. Chen, C. M. Ko, <strong>P. G. Krastev</strong>, A. Worley"
+    journal: "24th Winter Workshop on Nuclear Dynamics, South Padre Island, TX (2008)"
+    year: 2008
+    arxiv: "0806.2355"
+    topic: nuclear
+    abbr: "Proc."
+    preview: "/images/publications/pub-12-thumb.png"
+    preview_full: "/images/publications/pub-12-full.png"
+    caption: "Gravitational mass versus equatorial radius for neutron stars rotating at 716 Hz"
+    keywords: ["symmetry energy", "heavy-ion reactions", "neutron stars"]
+    abstract: |
+      Recent analyses of several isospin effects in heavy-ion reactions have allowed us to constrain the density dependence of nuclear symmetry energy at sub-saturation densities within a narrow range. Combined with constraints on the Equation of State (EOS) of symmetric nuclear matter obtained previously from analyzing the elliptic flow in relativistic heavy-ion collisions, the EOS of neutron-rich nuclear matter is thus partially constrained. Here we report effects of the partially constrained EOS of neutron-rich nuclear matter on the mass-radius correlation, moment of inertia, elliptical deformation and gravitational radiation of (rapidly) rotating neutron stars.
+    bibtex: |
+      @inproceedings{li2008wwnd,
+        author    = {Li, Bao-An and Chen, Lie-Wen and Ko, Che Ming and Krastev, Plamen G. and Worley, Aaron},
+        title     = {Constraining the density dependence of nuclear symmetry energy with heavy-ion reactions and its astrophysical impact},
+        booktitle = {24th Winter Workshop on Nuclear Dynamics},
+        year      = {2008},
+        eprint    = {0806.2355},
+        archivePrefix = {arXiv}
+      }
+
+  - number: 11
+    title: "Effective interactions in neutron-rich matter"
+    authors: "<strong>P. G. Krastev</strong>, F. Sammarruca, B.-A. Li"
+    journal: "Nuclear Theory'26, Heron Press, Sofia (2007)"
+    year: 2007
+    arxiv: "0710.0427"
+    topic: nuclear
+    abbr: "Proc."
+    preview: "/images/publications/pub-11-thumb.png"
+    preview_full: "/images/publications/pub-11-full.png"
+    caption: "Equation of state of stellar matter in beta-equilibrium: energy density (upper) and pressure (lower)"
+    keywords: ["effective interactions", "neutron-rich matter", "DBHF", "neutron stars"]
+    abstract: |
+      Properties of effective interactions in neutron-rich matter are reflected in the medium's equation of state (EOS), which is a relationship among several state variables. Spin and isospin asymmetries play an important role in the energy balance and could alter the stability conditions of the nuclear EOS. The EOS has far-reaching consequences for numerous nuclear processes in both the terrestrial laboratories and the cosmos. Presently the EOS, especially for neutron-rich matter, is still very uncertain. Heavy-ion reactions provide a unique means to constrain the EOS, particularly the density dependence of the nuclear symmetry energy. On the other hand, microscopic, self-consistent, and parameter-free approaches are ultimately needed for understanding nuclear properties in terms of the fundamental interactions among the basic constituents of nuclear systems. In this talk, after a brief review of our recent studies on spin-polarized neutron matter, we discuss constraining the changing rate of the gravitational constant G and properties of (rapidly) rotating neutron stars by using a nuclear EOS partially constrained by the latest terrestrial nuclear laboratory data.
+    bibtex: |
+      @inproceedings{krastev2007nt26,
+        author    = {Krastev, Plamen G. and Sammarruca, Francesca and Li, Bao-An},
+        title     = {Effective interactions in neutron-rich matter},
+        booktitle = {Nuclear Theory'26},
+        editor    = {Dimitrova, S.},
+        publisher = {Heron Press},
+        address   = {Sofia},
+        year      = {2007},
+        eprint    = {0710.0427},
+        archivePrefix = {arXiv}
+      }
+
+  - number: 10
+    title: "The nuclear equation of state: a tool to constrain in-medium hadronic interactions"
+    authors: "F. Sammarruca, <strong>P. G. Krastev</strong>"
+    journal: "Nuclear Theory'25, Heron Press, Sofia (2006)"
+    year: 2006
+    topic: nuclear
+    abbr: "Proc."
+    keywords: ["equation of state", "hadronic interactions", "nuclear matter"]
+    bibtex: |
+      @inproceedings{sammarruca2006nt25,
+        author    = {Sammarruca, Francesca and Krastev, Plamen G.},
+        title     = {The nuclear equation of state: a tool to constrain in-medium hadronic interactions},
+        booktitle = {Nuclear Theory'25},
+        editor    = {Dimitrova, S.},
+        publisher = {Heron Press},
+        address   = {Sofia},
+        year      = {2006}
+      }
+
+  - number: 9
+    title: "Microscopic approach to isospin-asymmetric nuclear matter: recent progress and applications"
+    authors: "F. Sammarruca, <strong>P. Krastev</strong>"
+    journal: "2nd Joint APS/JPS Meeting, Kapalua, Hawaii (2005)"
+    year: 2005
+    placeholder: "APS/JPS Joint Meeting"
+    topic: nuclear
+    abbr: "Proc."
+    keywords: ["isospin asymmetry", "nuclear matter", "microscopic theory"]
+    bibtex: |
+      @inproceedings{sammarruca2005apsjps,
+        author    = {Sammarruca, Francesca and Krastev, Plamen},
+        title     = {Microscopic approach to isospin-asymmetric nuclear matter: recent progress and applications},
+        booktitle = {Bulletin of the APS},
+        volume    = {50},
+        number    = {6},
+        year      = {2005}
+      }
+
+  - number: 8
+    title: "Microscopic calculations in isospin-asymmetric nuclear matter"
+    authors: "F. Sammarruca, <strong>P. Krastev</strong>, W. Barredo"
+    journal: "7th Annual Meeting of the APS Northwest Section, University of Victoria (2005)"
+    year: 2005
+    placeholder: "APS Northwest Section"
+    topic: nuclear
+    abbr: "Proc."
+    keywords: ["isospin asymmetry", "nuclear matter", "microscopic theory"]
+    bibtex: |
+      @inproceedings{sammarruca2005apsnw,
+        author    = {Sammarruca, Francesca and Krastev, Plamen and Barredo, Wilfredo},
+        title     = {Microscopic calculations in isospin-asymmetric nuclear matter},
+        booktitle = {7th Annual Meeting of the APS Northwest Section},
+        year      = {2005}
+      }
+
+  - number: 7
+    title: "Effective interactions in neutron-rich matter"
+    authors: "F. Sammarruca, <strong>P. Krastev</strong>, W. Barredo"
+    journal: "Reaction Mechanisms for Rare Isotope Beams, Argonne/MSU/JINA/INT RIA Workshop (2005)"
+    year: 2005
+    placeholder: "Rare Isotope Beams Workshop"
+    topic: nuclear
+    abbr: "Proc."
+    keywords: ["effective interactions", "neutron-rich matter", "rare isotopes"]
+    bibtex: |
+      @inproceedings{sammarruca2005ria,
+        author    = {Sammarruca, Francesca and Krastev, Plamen and Barredo, Wilfredo},
+        title     = {Effective interactions in neutron-rich matter},
+        booktitle = {Reaction Mechanisms for Rare Isotope Beams, 2nd Argonne/MSU/JINA/INT RIA Workshop},
+        year      = {2005}
+      }
+
+  - number: 6
+    title: "Constraining the energy dependence of the symmetry potential"
+    authors: "F. Sammarruca, W. Barredo, <strong>P. Krastev</strong>"
+    journal: "APS Division of Nuclear Physics Fall Meeting, Chicago (2004)"
+    year: 2004
+    placeholder: "APS DNP Fall Meeting"
+    topic: nuclear
+    abbr: "Proc."
+    keywords: ["symmetry potential", "isospin asymmetry", "nuclear matter"]
+    bibtex: |
+      @inproceedings{sammarruca2004apsdnp,
+        author    = {Sammarruca, Francesca and Barredo, Wilfredo and Krastev, Plamen},
+        title     = {Constraining the energy dependence of the symmetry potential},
+        booktitle = {APS Division of Nuclear Physics Fall Meeting},
+        year      = {2004}
+      }
+
+preprints:
+  - number: 5
+    title: "Nuclear limits on gravitational radiation from rapidly rotating neutron stars"
+    authors: "A. Worley, <strong>P. G. Krastev</strong>, B.-A. Li"
+    journal: "arXiv preprint"
+    year: 2008
+    arxiv: "0812.0408"
+    topic: gw
+    abbr: "arXiv"
+    venue_url: "https://arxiv.org/"
+    preview: "/images/publications/pub-5-thumb.png"
+    preview_full: "/images/publications/pub-5-full.png"
+    caption: "Gravitational-wave strain amplitude versus neutron-star mass for PSR B1937+21"
+    keywords: ["gravitational waves", "rotating neutron stars", "pulsars", "symmetry energy"]
+    abstract: |
+      Gravitational waves are tiny disturbances in space-time and are a fundamental, although not yet directly confirmed, prediction of General Relativity. Rapidly rotating neutron stars are one of the possible sources of gravitational radiation dependent upon pulsar's rotational frequency, details of the equation of state of stellar matter, and distance to detector. Applying an equation of state with symmetry energy constrained by recent nuclear laboratory data, we set an upper limit on the strain-amplitude of gravitational waves emitted by rapidly rotating neutron stars.
+    bibtex: |
+      @misc{worley2008arxiv,
+        author        = {Worley, Aaron and Krastev, Plamen G. and Li, Bao-An},
+        title         = {Nuclear limits on gravitational radiation from rapidly rotating neutron stars},
+        year          = {2008},
+        eprint        = {0812.0408},
+        archivePrefix = {arXiv}
+      }
+
+  - number: 4
+    title: "Nucleon-nucleon cross sections in neutron-rich matter"
+    authors: "F. Sammarruca, <strong>P. Krastev</strong>"
+    journal: "arXiv preprint"
+    year: 2005
+    arxiv: "nucl-th/0506081"
+    topic: nuclear
+    abbr: "arXiv"
+    venue_url: "https://arxiv.org/"
+    preview: "/images/publications/pub-4-thumb.png"
+    preview_full: "/images/publications/pub-4-full.png"
+    caption: "Total pp cross section in symmetric matter versus momentum in the two-nucleon c.m. frame, at several densities"
+    keywords: ["nucleon-nucleon cross sections", "neutron-rich matter", "in-medium effects"]
+    abstract: |
+      We calculate nucleon-nucleon cross sections in the nuclear medium with unequal densities of protons and neutrons. We use the Dirac-Brueckner-Hartree-Fock approach together with realistic nucleon-nucleon potentials. We examine the effect of neutron/proton asymmetry and find that, although generally mild, it can be significant in specific regions of the phase space under consideration.
+    bibtex: |
+      @misc{sammarruca2005arxiv1,
+        author        = {Sammarruca, Francesca and Krastev, Plamen},
+        title         = {Nucleon-nucleon cross sections in neutron-rich matter},
+        year          = {2005},
+        eprint        = {nucl-th/0506081},
+        archivePrefix = {arXiv}
+      }
+
+other:
+  - number: 3
+    title: "Microscopic effective interactions in neutron-rich matter"
+    authors: "<strong>P. G. Krastev</strong>"
+    journal: "Ph.D. dissertation, University of Idaho (2006)"
+    year: 2006
+    placeholder: "Ph.D. Dissertation"
+    topic: nuclear
+    abbr: "Ph.D. Thesis"
+    keywords: ["effective interactions", "neutron-rich matter", "DBHF"]
+    bibtex: |
+      @phdthesis{krastev2006phd,
+        author = {Krastev, Plamen G.},
+        title  = {Microscopic effective interactions in neutron-rich matter},
+        school = {University of Idaho},
+        year   = {2006}
+      }
+
+  - number: 2
+    title: "Viscoelastic Block Models of the North Anatolian Fault: A Unified Earthquake Cycle Representation"
+    authors: "P. M. R. DeVries, <strong>P. G. Krastev</strong>, J. F. Dolan, B. J. Meade"
+    journal: "Bull. Seismol. Soc. Am. 107, no. 1 (2017)"
+    year: 2017
+    doi: "https://doi.org/10.1785/0120160059"
+    topic: geo
+    abbr: "BSSA"
+    venue_url: "https://www.seismosoc.org/publications/bssa/"
+    keywords: ["geodesy", "earthquake cycle", "viscoelastic models", "North Anatolian Fault"]
+    bibtex: |
+      @article{devries2017bssa,
+        author  = {DeVries, Paul M. R. and Krastev, Plamen G. and Dolan, James F. and Meade, Brendan J.},
+        title   = {Viscoelastic Block Models of the North Anatolian Fault: A Unified Earthquake Cycle Representation of Pre- and Postseismic Geodetic Observations},
+        journal = {Bull. Seismol. Soc. Am.},
+        volume  = {107},
+        number  = {1},
+        year    = {2017},
+        doi     = {10.1785/0120160059}
+      }
+
+  - number: 1
+    title: "Geodetically constrained models of viscoelastic stress transfer and earthquake triggering along the North Anatolian fault"
+    authors: "P. M. R. DeVries, <strong>P. G. Krastev</strong>, B. J. Meade"
+    journal: "Geochem. Geophys. Geosyst. 17, 2700 (2016)"
+    year: 2016
+    doi: "https://doi.org/10.1002/2016GC006313"
+    topic: geo
+    abbr: "G-Cubed"
+    venue_url: "https://agupubs.onlinelibrary.wiley.com/journal/15252027"
+    keywords: ["geodesy", "stress transfer", "earthquake triggering", "North Anatolian Fault"]
+    abstract: |
+      Over the past 80 years, 8 M<sub>W</sub> &gt; 6.7 strike‐slip earthquakes west of 40° longitude have ruptured the North Anatolian fault (NAF) from east to west. The series began with the 1939 Erzincan earthquake in eastern Turkey, and the most recent 1999 M<sub>W</sub> = 7.4 Izmit earthquake extended the pattern of ruptures into the Sea of Marmara in western Turkey. The mean time between seismic events in this westward progression is 8.5 ± 11 years (67% confidence interval), much greater than the timescale of seismic wave propagation (seconds to minutes). The delayed triggering of these earthquakes may be explained by the propagation of earthquake‐generated diffusive viscoelastic fronts within the upper mantle that slowly increase the Coulomb failure stress change ( CFS) at adjacent hypocenters. Here we develop three‐dimensional stress transfer models with an elastic upper crust coupled to a viscoelastic Burgers rheology mantle. Both the Maxwell (ηM = 4 × 1018−1 × 1019 Pa s) and Kelvin (ηK = 1 × 1018−1 × 1019 Pa s) viscosities are constrained by studies of geodetic observations before and after the 1999 Izmit earthquake. We combine this geodetically constrained rheological model with the observed sequence of large earthquakes since 1939 to calculate the time evolution of CFS changes along the North Anatolian fault due to viscoelastic stress transfer. Apparent threshold values of mean CFS at which the earthquakes in the eight decade sequence occur are between ∼0.02 to ∼3.15 MPa and may exceed the magnitude of static CFS values by as much as 177%. By 2023, we infer that the mean time‐dependent stress change along the northern NAF strand in the Marmara Sea near Istanbul, which may have previously ruptured in 1766, may reach the mean apparent time‐dependent stress thresholds of the previous NAF earthquakes.
+    bibtex: |
+      @article{devries2016gcubed,
+        author  = {DeVries, Paul M. R. and Krastev, Plamen G. and Meade, Brendan J.},
+        title   = {Geodetically constrained models of viscoelastic stress transfer and earthquake triggering along the North Anatolian fault},
+        journal = {Geochem. Geophys. Geosyst.},
+        volume  = {17},
+        pages   = {2700},
+        year    = {2016},
+        doi     = {10.1002/2016GC006313}
+      }

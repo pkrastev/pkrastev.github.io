@@ -1,0 +1,10 @@
+{{ define "main" }}
+<div class="page-wrap">
+  {{ partial "profile-header.html" . }}
+
+  <div class="about-content">
+    {{ .Params.bio | markdownify }}
+    {{ .Content }}
+  </div>
+</div>
+{{ end }}

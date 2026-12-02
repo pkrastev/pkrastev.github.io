@@ -1,0 +1,5 @@
+{{- $title := .Get "title" -}}
+<section class="cv-section" id="{{ .Get "id" | default (anchorize $title) }}">
+  <h2 class="section-heading">{{ $title }}</h2>
+  <ul class="cv-list">{{ .Inner }}</ul>
+</section>

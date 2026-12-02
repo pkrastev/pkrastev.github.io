@@ -1,0 +1,40 @@
+{{- $p := .Page -}}
+<li class="cv-item{{ if .Get "date" }} cv-item--dated{{ end }}">
+  <div class="cv-item-side">
+    {{- with .Get "date" }}
+    <span class="cv-date">{{ . }}</span>
+    {{- end }}
+    {{- with .Get "label" }}
+    <span class="cv-label">{{ . }}</span>
+    {{- end }}
+    {{- with .Get "location" }}
+    <span class="cv-location"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>{{ . }}</span>
+    {{- end }}
+  </div>
+  <div class="cv-item-main">
+    {{- with .Get "title" }}
+    {{- $title := $p.RenderString . }}
+    <div class="cv-item-title">{{ with $.Get "url" }}<a href="{{ . }}" target="_blank" rel="noopener">{{ $title }}</a>{{ else }}{{ $title }}{{ end }}</div>
+    {{- end }}
+    {{- with .Get "sub" }}
+    <div class="cv-item-sub">{{ $p.RenderString . }}</div>
+    {{- end }}
+    {{- with .Get "detail" }}
+    <div class="cv-item-detail">{{ $p.RenderString . }}</div>
+    {{- end }}
+    {{- with .Get "note" }}
+    <div class="cv-item-note">{{ $p.RenderString . }}</div>
+    {{- end }}
+    {{- with trim .Inner " \n" }}
+    <div class="cv-item-body">{{ $p.RenderString . }}</div>
+    {{- end }}
+  </div>
+  {{- if .Get "logo" }}
+  <div class="cv-logos">
+    {{- partial "cv-logo.html" (dict "src" (.Get "logo") "alt" (.Get "logo_alt") "url" (.Get "logo_url")) }}
+    {{- with .Get "logo2" }}
+    {{- partial "cv-logo.html" (dict "src" . "alt" ($.Get "logo2_alt") "url" ($.Get "logo2_url")) }}
+    {{- end }}
+  </div>
+  {{- end }}
+</li>

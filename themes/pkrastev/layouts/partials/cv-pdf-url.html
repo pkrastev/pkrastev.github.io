@@ -1,0 +1,2 @@
+{{- /* CV PDF link with a content hash, so browsers re-fetch it whenever the PDF changes */ -}}
+{{- with site.Params.cv_pdf -}}{{ . }}?v={{ substr (os.ReadFile (print "static" .) | md5) 0 8 }}{{- end -}}

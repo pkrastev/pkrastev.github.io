@@ -1,0 +1,43 @@
+{{ define "main" }}
+{{- /* Talks come from data/talks.yaml and reuse the CV timeline styles */ -}}
+{{- $sections := hugo.Data.talks }}
+<div class="page-wrap">
+  <h1 class="page-title">{{ .Title }}</h1>
+  {{- with .Content }}<div class="prose page-intro">{{ . }}</div>{{ end }}
+
+  <div class="pub-bar pub-bar--last">
+    <span class="pub-bar-label">Sections</span>
+    <nav class="cv-toc pub-toc" aria-label="Talk types">
+      {{- range $sections }}
+      <a href="#{{ .id }}">{{ .title }} <span class="pub-toc-count">{{ len .talks }}</span></a>
+      {{- end }}
+    </nav>
+  </div>
+
+  <div class="cv-page talks-page">
+    {{- range $sections }}
+    <section class="cv-section" id="{{ .id }}">
+      <h2 class="section-heading">{{ .title }}</h2>
+      <ul class="cv-list">
+        {{- range .talks }}
+        <li class="cv-item cv-item--dated">
+          <div class="cv-item-side">
+            <span class="cv-date">{{ .date }}</span>
+            {{- with .location }}
+            <span class="cv-location"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>{{ . }}</span>
+            {{- end }}
+          </div>
+          <div class="cv-item-main">
+            <div class="cv-item-title">
+              {{- if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .title }}</a>{{ else }}{{ .title }}{{ end -}}
+            </div>
+            <div class="cv-item-sub">{{ .event }}</div>
+          </div>
+        </li>
+        {{- end }}
+      </ul>
+    </section>
+    {{- end }}
+  </div>
+</div>
+{{ end }}

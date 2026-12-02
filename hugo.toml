@@ -1,0 +1,78 @@
+baseURL = "https://pkrastev.github.io/"
+locale = "en-us"
+title = "Plamen G. Krastev"
+theme = "pkrastev"
+enableRobotsTXT = true
+
+# The site uses no tags or categories, so skip those list pages entirely.
+disableKinds = ["taxonomy", "term"]
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[params]
+  name        = "Plamen G. Krastev"
+  title       = "Research Scientist"
+  institution = "Harvard University"
+  headline    = "Physics, HPC and AI at Harvard University"
+  department  = "Faculty of Arts and Sciences, Research Computing"
+  address     = "38 Oxford Street, Cambridge, MA 02138"
+  email       = "plamen_krastev@harvard.edu"
+  description = "Research Scientist at Harvard University working on gravitational waves, neutron stars, nuclear physics, and AI/ML for science."
+
+  github    = "https://github.com/pkrastev"
+  linkedin  = "https://linkedin.com/in/plamen-krastev-5379715"
+  orcid     = "https://orcid.org/0000-0002-0830-1479"
+  google_scholar = "https://scholar.google.com/citations?user=B_HuUagAAAAJ"
+  arxiv     = "https://arxiv.org/a/krastev_p_1"
+  inspire   = "https://inspirehep.net/authors/1025203"
+  ads       = "https://ui.adsabs.harvard.edu/public-libraries/rKTttBpXQNuipLRtwGdm6A"
+  cv_pdf    = "/files/Plamen_Krastev_CV_web.pdf"
+
+[[menus.main]]
+  name   = "About"
+  url    = "/"
+  weight = 1
+
+[[menus.main]]
+  name   = "Bio"
+  url    = "/bio/"
+  weight = 2
+
+[[menus.main]]
+  name   = "CV"
+  url    = "/cv/"
+  weight = 3
+
+[[menus.main]]
+  name   = "Research"
+  url    = "/research/"
+  weight = 4
+
+[[menus.main]]
+  name   = "Publications"
+  url    = "/publications/"
+  weight = 5
+
+[[menus.main]]
+  name   = "Talks"
+  url    = "/talks/"
+  weight = 6
+
+[[menus.main]]
+  name   = "Code"
+  url    = "/code/"
+  weight = 7
+
+# Blog and Personal are hidden from the navigation for now: both pages are still
+# "Coming soon" placeholders. The pages and templates are unchanged; uncomment the
+# two entries below to restore the links.
+# [[menus.main]]
+#   name   = "Blog"
+#   url    = "/blog/"
+#   weight = 8
+#
+# [[menus.main]]
+#   name   = "Personal"
+#   url    = "/personal/"
+#   weight = 9

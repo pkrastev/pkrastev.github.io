@@ -1,0 +1,11 @@
+{{- $all := slice -}}
+{{- range $section, $items := hugo.Data.publications -}}
+  {{- range $items -}}
+    {{- if .selected -}}{{- $all = $all | append (slice .) -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+<ol class="sp-list">
+{{- range sort $all "number" "desc" }}
+  {{ partial "pub-item.html" (dict "p" . "compact" true) }}
+{{- end }}
+</ol>

@@ -1,0 +1,13 @@
+{{- /* Research areas of a publication, used by the Publications filter.
+     Primary area = .topic (plasma | ai | gw | nuclear | geo). A paper also counts under
+     "ai" when its keywords mark it as machine-learning work, and under "nuclear" when it
+     is a shell-model calculation. */ -}}
+{{- $areas := slice .topic -}}
+{{- $kw := apply (.keywords | default slice) "lower" "." -}}
+{{- if and (ne .topic "ai") (or (in $kw "deep learning") (in $kw "neural operators") (in $kw "machine learning")) -}}
+  {{- $areas = $areas | append "ai" -}}
+{{- end -}}
+{{- if and (ne .topic "nuclear") (in $kw "shell model") -}}
+  {{- $areas = $areas | append "nuclear" -}}
+{{- end -}}
+{{- return $areas -}}

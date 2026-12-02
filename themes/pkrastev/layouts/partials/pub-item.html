@@ -1,0 +1,70 @@
+{{- $p := .p -}}
+{{- $numbered := .numbered | default false -}}
+{{- $compact := .compact | default false -}}
+<li class="sp-item"{{ with .anchor }} id="{{ . }}"{{ end }} data-areas="{{ delimit (partial "pub-areas.html" $p) " " }}">
+  <div class="sp-side">
+    {{- with $p.abbr }}
+    {{- if $p.venue_url }}
+    <a class="sp-badge" href="{{ $p.venue_url }}" target="_blank" rel="noopener" title="{{ $p.venue | default . }}">{{ . }}</a>
+    {{- else }}
+    <span class="sp-badge">{{ . }}</span>
+    {{- end }}
+    {{- end }}
+    {{- with $p.preview }}
+    {{- /* Append a content hash so browsers re-fetch an image whenever the file changes */ -}}
+    {{- $full := $p.preview_full | default . }}
+    {{- $thumbV := print . "?v=" (substr (os.ReadFile (print "static" .) | md5) 0 8) }}
+    {{- $fullV := print $full "?v=" (substr (os.ReadFile (print "static" $full) | md5) 0 8) }}
+    <a class="sp-preview" href="{{ $fullV }}" data-lightbox data-caption="{{ $p.caption }} — {{ if $p.venue }}{{ $p.venue }} {{ $p.ref }} ({{ $p.year }}){{ else }}{{ $p.journal }}{{ end }}">
+      <img src="{{ $thumbV }}" alt="Figure from {{ $p.title }}" loading="lazy">
+    </a>
+    {{- else }}
+    {{- /* No figure: a quiet tile with the venue and year keeps the list even.
+         Override the text with an optional `placeholder` field. */ -}}
+    {{- $venue := $p.placeholder | default $p.venue | default (replaceRE `^(.*?)(,| \d| \().*$` "$1" $p.journal) }}
+    <div class="sp-preview sp-preview--empty" aria-hidden="true">
+      <span class="sp-ph-venue">{{ $venue }}</span>
+      <span class="sp-ph-rule"></span>
+      <span class="sp-ph-year">{{ $p.year }}</span>
+    </div>
+    {{- end }}
+  </div>
+  <div class="sp-main">
+    <div class="sp-title">{{ if $numbered }}<span class="sp-number">[{{ $p.number }}]</span> {{ end }}{{ $p.title }}</div>
+    <div class="sp-authors">{{ $p.authors | safeHTML }}</div>
+    {{- if and $p.venue (not $numbered) }}
+    <div class="sp-venue"><em>{{ $p.venue }}</em> {{ $p.ref }} ({{ $p.year }})</div>
+    {{- else }}
+    <div class="sp-venue">{{ replaceRE `^([^0-9(&]+?) (\d)` "<em>$1</em> $2" (htmlEscape $p.journal) | safeHTML }}</div>
+    {{- end }}
+    {{- with $p.note }}
+    <div class="sp-award">★ {{ . }}</div>
+    {{- end }}
+    {{- with and (not $compact) $p.keywords }}
+    <div class="sp-keywords">{{ range . }}<span class="sp-tag">{{ . }}</span>{{ end }}</div>
+    {{- end }}
+    <div class="sp-links">
+      {{- if $p.abstract }}
+      <button type="button" class="sp-btn sp-toggle" data-panel="abs" aria-expanded="false">Abs</button>
+      {{- end }}
+      {{- with $p.doi }}
+      <a class="sp-btn" href="{{ . }}" target="_blank" rel="noopener">DOI</a>
+      {{- end }}
+      {{- with $p.arxiv }}
+      <a class="sp-btn" href="https://arxiv.org/abs/{{ . }}" target="_blank" rel="noopener">arXiv</a>
+      {{- end }}
+      {{- if $p.bibtex }}
+      <button type="button" class="sp-btn sp-toggle" data-panel="bib" aria-expanded="false">Bib</button>
+      {{- end }}
+      {{- with $p.arxiv }}
+      <a class="sp-btn" href="https://arxiv.org/pdf/{{ . }}" target="_blank" rel="noopener">PDF</a>
+      {{- end }}
+    </div>
+    {{- with $p.abstract }}
+    <div class="sp-panel" data-panel="abs" hidden><p>{{ . | safeHTML }}</p></div>
+    {{- end }}
+    {{- with $p.bibtex }}
+    <div class="sp-panel" data-panel="bib" hidden><button type="button" class="bibtex-copy">Copy</button><pre>{{ . }}</pre></div>
+    {{- end }}
+  </div>
+</li>

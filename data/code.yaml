@@ -1,0 +1,26 @@
+projects:
+  - name: "tovSolve"
+    url: "https://github.com/pkrastev/tovSolve"
+    tagline: "Structure of cold, spherically symmetric neutron stars from a tabulated equation of state"
+    description: |
+      For each central density, tovSolve integrates the Tolman–Oppenheimer–Volkoff (TOV) equations together with the equations for the tidal Love number and the moment of inertia, in a single pass. It returns the mass, radius, Love number *k*<sub>2</sub>, tidal deformability, moment of inertia, and compactness of the star. Two formulations are provided, with either the radius or the pseudo-enthalpy as the independent variable, using an adaptive Dormand–Prince 5(4) integrator. The Fortran, C, and Python implementations give bit-identical results. EOS tables are read in the RNS input format, and eight tables are included: APR, DBHF (Bonn B), FPS, SLy4, and the MDI family.
+    languages: ["Fortran", "C", "Python"]
+    topics: ["neutron stars", "equation of state", "tidal deformability", "moment of inertia"]
+    license: "MIT"
+    links:
+      - label: "Notebook"
+        url: "https://github.com/pkrastev/tovSolve/blob/HEAD/python/tovsolve.ipynb"
+
+  - name: "esymML"
+    url: "https://github.com/pkrastev/esymML"
+    tagline: "Nuclear symmetry energy from neutron-star observations with deep neural networks"
+    description: |
+      Code for P. G. Krastev, [*Translating Neutron Star Observations to Nuclear Symmetry Energy via Deep Neural Networks*](https://doi.org/10.3390/galaxies10010016), *Galaxies* **10**, 16 (2022). A deep neural network learns the density dependence of the nuclear symmetry energy, *E*<sub>sym</sub>(ρ) up to 5ρ<sub>0</sub>, from either the mass–radius or the mass–tidal-deformability relation of neutron stars. The complete pipeline is included: a parametric EOS generator (Fortran and Python), neutron-star sequences computed with the [tovSolve](https://github.com/pkrastev/tovSolve) solver, DNN training in TensorFlow/Keras, the trained models, and notebooks that reproduce the figures of the paper.
+    languages: ["Python", "Fortran"]
+    topics: ["deep learning", "symmetry energy", "neutron stars", "equation of state"]
+    license: "MIT"
+    links:
+      - label: "Paper"
+        url: "https://doi.org/10.3390/galaxies10010016"
+      - label: "Figures notebook"
+        url: "https://github.com/pkrastev/esymML/blob/main/figures_v2.ipynb"

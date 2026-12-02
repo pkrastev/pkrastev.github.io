@@ -1,0 +1,83 @@
+{{ define "main" }}
+{{ $pubs := hugo.Data.publications }}
+{{- $sections := slice
+  (dict "key" "refereed"      "id" "refereed"      "title" "Refereed Papers")
+  (dict "key" "book_chapters" "id" "book-chapters" "title" "Book Chapters")
+  (dict "key" "proceedings"   "id" "proceedings"   "title" "Conference Proceedings")
+  (dict "key" "preprints"     "id" "preprints"     "title" "Preprints")
+  (dict "key" "other"         "id" "other"         "title" "Dissertation & Other Publications")
+}}
+
+<div class="page-wrap">
+  <h1 class="page-title">{{ .Title }}</h1>
+
+  {{- /* Profiles: same chips as the front-page header */}}
+  <div class="icon-links pub-profiles">
+    {{- with site.Params.google_scholar }}
+    <a class="icon-link" href="{{ . }}" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i>Google Scholar</a>
+    {{- end }}
+    {{- with site.Params.arxiv }}
+    <a class="icon-link" href="{{ . }}" target="_blank" rel="noopener"><i class="ai ai-arxiv"></i>arXiv</a>
+    {{- end }}
+    {{- with site.Params.inspire }}
+    <a class="icon-link" href="{{ . }}" target="_blank" rel="noopener"><i class="ai ai-inspire"></i>INSPIRE</a>
+    {{- end }}
+    {{- with site.Params.ads }}
+    <a class="icon-link" href="{{ . }}" target="_blank" rel="noopener"><i class="ai ai-ads"></i>NASA ADS</a>
+    {{- end }}
+    {{- with site.Params.orcid }}
+    <a class="icon-link" href="{{ . }}" target="_blank" rel="noopener"><i class="ai ai-orcid"></i>ORCID</a>
+    {{- end }}
+  </div>
+
+  {{- /* Research-area filter (matches the four cards on the Research page) */}}
+  {{- $all := slice }}
+  {{- range $s := $sections }}{{ with index $pubs $s.key }}{{ $all = $all | append . }}{{ end }}{{ end }}
+  {{- $areaCounts := dict }}
+  {{- range $all }}
+  {{- range partial "pub-areas.html" . }}
+  {{- $areaCounts = merge $areaCounts (dict . (add (index $areaCounts . | default 0) 1)) }}
+  {{- end }}
+  {{- end }}
+  {{- $areas := slice
+    (dict "id" "plasma"  "label" "Plasma & Fusion")
+    (dict "id" "ai"      "label" "AI & HPC")
+    (dict "id" "gw"      "label" "Gravitational Waves")
+    (dict "id" "nuclear" "label" "Nuclear & Dense Matter")
+  }}
+  <div class="pub-bar">
+    <span class="pub-bar-label">Research area</span>
+    <div class="pub-filter" role="group" aria-label="Filter publications by research area">
+      <button type="button" class="pub-chip is-active" data-area="all" aria-pressed="true">All <span class="pub-toc-count">{{ len $all }}</span></button>
+      {{- range $areas }}
+      <button type="button" class="pub-chip" data-area="{{ .id }}" aria-pressed="false">{{ .label }} <span class="pub-toc-count">{{ index $areaCounts .id | default 0 }}</span></button>
+      {{- end }}
+    </div>
+  </div>
+
+  {{- /* Jump links with counts, styled like the CV page */}}
+  <div class="pub-bar pub-bar--last">
+    <span class="pub-bar-label">Sections</span>
+  <nav class="cv-toc pub-toc" aria-label="Publication types">
+    {{- range $s := $sections }}
+    {{- with index $pubs $s.key }}
+    <a href="#{{ $s.id }}">{{ $s.title }} <span class="pub-toc-count">{{ len . }}</span></a>
+    {{- end }}
+    {{- end }}
+  </nav>
+  </div>
+
+  {{- range $s := $sections }}
+  {{- with index $pubs $s.key }}
+  <section class="cv-section pub-section" id="{{ $s.id }}">
+    <h2 class="section-heading">{{ $s.title }}</h2>
+    <ol class="sp-list">
+      {{- range . }}
+      {{ partial "pub-item.html" (dict "p" . "numbered" true "anchor" (printf "pub-%v" .number)) }}
+      {{- end }}
+    </ol>
+  </section>
+  {{- end }}
+  {{- end }}
+</div>
+{{ end }}
