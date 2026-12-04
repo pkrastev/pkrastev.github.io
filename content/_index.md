@@ -1,9 +1,9 @@
 ---
 title: "Plamen G. Krastev"
 bio: |
-  I am a theoretical nuclear physicist and computational scientist working at the intersection of fundamental physics, high-performance computing (HPC), and artificial intelligence (AI) and machine learning (ML). My current research focuses on developing AI/ML methods to accelerate computational modeling for plasma physics and fusion energy, including neural-operator surrogates for tokamak plasma equilibria. My broader research spans nuclear theory, neutron-star astrophysics, and machine learning for gravitational-wave detection, with a longstanding interest in the equation of state (EOS) of dense nuclear matter.
+  I’m a theoretical nuclear physicist, astrophysicist, and computational scientist. I combine quantum many-body theory, high-performance computing (HPC), and artificial intelligence (AI) to study matter under extreme conditions, from plasmas in fusion devices to the interiors of neutron stars. My current focus is fusion energy. I develop AI models that predict tokamak plasma equilibria in milliseconds. I also use deep learning to detect and characterize gravitational waves from merging neutron stars and black holes. I use neutron-star observations to investigate how nuclear forces shape the equation of state of dense matter.
 
-  At Harvard University’s FAS Research Computing, I develop scientific software and large-scale simulations and help researchers across science and engineering apply HPC and AI to their work.
+  I joined Harvard University’s FAS Research Computing in 2011. There, I work alongside scientists and engineers to design simulations, make scientific software run faster, and apply HPC and AI to their research. I also teach workshops and develop open-source tools for scientific computing.
 ---
 
 ## Research Interests
