@@ -3,9 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{{ if .IsHome }}{{ .Site.Params.name }} — {{ .Site.Params.title }}{{ else }}{{ .Title }} | {{ .Site.Params.name }}{{ end }}</title>
+  {{- /* Homepage title, built once and shared by <title> and og:title */}}
+  {{- $homeTitle := print "Dr. " site.Params.name " — " site.Params.headline }}
+  <title>{{ if .IsHome }}{{ $homeTitle }}{{ else }}{{ .Title }} | {{ .Site.Params.name }}{{ end }}</title>
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}" />
-  <meta property="og:title" content="{{ .Title }}" />
+  <meta property="og:title" content="{{ if .IsHome }}{{ $homeTitle }}{{ else }}{{ .Title }}{{ end }}" />
   <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}" />
   <meta property="og:type" content="website" />
   {{ $css := resources.Get "css/main.css" | minify | fingerprint }}
